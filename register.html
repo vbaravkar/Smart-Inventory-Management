@@ -1,0 +1,924 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Shriram Store | Register</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f7f5ff,
+                    #eee8ff
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+
+        /* ================= MAIN CONTAINER ================= */
+
+        .register-container {
+
+            width: 950px;
+
+            max-width: 100%;
+
+            min-height: 600px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            display: flex;
+
+            box-shadow:
+                0 15px 45px rgba(77, 49, 140, 0.18);
+        }
+
+
+        /* ================= LEFT SECTION ================= */
+
+        .left-section {
+
+            width: 50%;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #4d318c,
+                    #6c4ab6
+                );
+
+            color: white;
+
+            padding: 50px 45px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+        }
+
+
+        .store-icon {
+
+            width: 115px;
+
+            height: 115px;
+
+            background:
+                rgba(255,255,255,0.15);
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 62px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .left-section h1 {
+
+            font-size: 31px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .left-section p {
+
+            font-size: 15px;
+
+            line-height: 1.7;
+
+            opacity: 0.9;
+
+            max-width: 350px;
+        }
+
+
+        .benefits {
+
+            margin-top: 30px;
+
+            width: 100%;
+
+            max-width: 300px;
+
+            text-align: left;
+        }
+
+
+        .benefit {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 14px;
+
+            font-size: 14px;
+        }
+
+
+        .check {
+
+            width: 25px;
+
+            height: 25px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.18);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+        }
+
+
+        /* ================= RIGHT SECTION ================= */
+
+        .right-section {
+
+            width: 50%;
+
+            padding: 45px 55px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+
+        .right-section h2 {
+
+            color: #39256c;
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .subtitle {
+
+            color: #777;
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* ================= ERROR ================= */
+
+        .error-message {
+
+            background: #ffe8e8;
+
+            color: #c62828;
+
+            border: 1px solid #ffcaca;
+
+            padding: 12px 15px;
+
+            border-radius: 7px;
+
+            margin-bottom: 18px;
+
+            font-size: 14px;
+        }
+
+
+        /* ================= SUCCESS ================= */
+
+        .success-message {
+
+            background: #e8f5e9;
+
+            color: #2e7d32;
+
+            border: 1px solid #c8e6c9;
+
+            padding: 12px 15px;
+
+            border-radius: 7px;
+
+            margin-bottom: 18px;
+
+            font-size: 14px;
+        }
+
+
+        /* ================= FORM ================= */
+
+        .form-group {
+
+            margin-bottom: 17px;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            color: #444;
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .input-box {
+
+            position: relative;
+        }
+
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 14px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            font-size: 16px;
+
+            color: #777;
+        }
+
+
+        .input-box input {
+
+            width: 100%;
+
+            height: 46px;
+
+            border: 1px solid #d5d5d5;
+
+            border-radius: 7px;
+
+            padding: 0 45px;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+
+        .input-box input:focus {
+
+            border-color: #6c4ab6;
+
+            box-shadow:
+                0 0 0 3px rgba(108,74,182,0.10);
+        }
+
+
+        /* ================= PASSWORD TOGGLE ================= */
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 14px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            color: #777;
+        }
+
+
+        /* ================= PASSWORD MESSAGE ================= */
+
+        .password-info {
+
+            font-size: 11px;
+
+            color: #888;
+
+            margin-top: 5px;
+        }
+
+
+        /* ================= REGISTER BUTTON ================= */
+
+        .register-button {
+
+            width: 100%;
+
+            height: 48px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: #5b3aa4;
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            margin-top: 5px;
+        }
+
+
+        .register-button:hover {
+
+            background: #452b82;
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 5px 15px rgba(77,49,140,0.2);
+        }
+
+
+        /* ================= LOGIN ================= */
+
+        .login-text {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        .login-text a {
+
+            color: #5b3aa4;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        .login-text a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* ================= HOME ================= */
+
+        .home-link {
+
+            text-align: center;
+
+            margin-top: 15px;
+        }
+
+
+        .home-link a {
+
+            color: #666;
+
+            text-decoration: none;
+
+            font-size: 13px;
+        }
+
+
+        .home-link a:hover {
+
+            color: #5b3aa4;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 800px) {
+
+            .register-container {
+
+                width: 500px;
+            }
+
+
+            .left-section {
+
+                display: none;
+            }
+
+
+            .right-section {
+
+                width: 100%;
+
+                padding: 45px;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            body {
+
+                padding: 10px;
+            }
+
+
+            .register-container {
+
+                min-height: auto;
+
+                border-radius: 15px;
+            }
+
+
+            .right-section {
+
+                padding: 35px 25px;
+            }
+
+
+            .right-section h2 {
+
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= REGISTER CONTAINER ================= -->
+
+    <div class="register-container">
+
+
+        <!-- ================= LEFT SECTION ================= -->
+
+        <div class="left-section">
+
+
+            <div class="store-icon">
+                🛒
+            </div>
+
+
+            <h1>
+                Join Shriram Store
+            </h1>
+
+
+            <p>
+                Create your account and start managing
+                your general store easily from one place.
+            </p>
+
+
+            <div class="benefits">
+
+
+                <div class="benefit">
+
+                    <div class="check">
+                        ✓
+                    </div>
+
+                    <span>
+                        Easy Store Management
+                    </span>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="check">
+                        ✓
+                    </div>
+
+                    <span>
+                        Product & Inventory Tracking
+                    </span>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="check">
+                        ✓
+                    </div>
+
+                    <span>
+                        Customer & Supplier Management
+                    </span>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="check">
+                        ✓
+                    </div>
+
+                    <span>
+                        Billing & Sales Management
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= RIGHT SECTION ================= -->
+
+        <div class="right-section">
+
+
+            <h2>
+                Create Account
+            </h2>
+
+
+            <p class="subtitle">
+                Register to access the store management system
+            </p>
+
+
+            <!-- ================= ERROR MESSAGE ================= -->
+
+            {% if error %}
+
+            <div class="error-message">
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- ================= SUCCESS MESSAGE ================= -->
+
+            {% if success %}
+
+            <div class="success-message">
+
+                {{ success }}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- ================= REGISTER FORM ================= -->
+
+            <form
+                action="{{ url_for('register') }}"
+                method="POST"
+            >
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            👤
+                        </span>
+
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter username"
+                            minlength="3"
+                            maxlength="50"
+                            required
+                            autocomplete="username"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            🔒
+                        </span>
+
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter password"
+                            minlength="6"
+                            required
+                            autocomplete="new-password"
+                        >
+
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword(
+                                'password',
+                                'passwordButton'
+                            )"
+                            id="passwordButton"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+
+                    <div class="password-info">
+
+                        Password must contain at least 6 characters.
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="confirm_password">
+                        Confirm Password
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            🔐
+                        </span>
+
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Confirm your password"
+                            minlength="6"
+                            required
+                            autocomplete="new-password"
+                        >
+
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword(
+                                'confirm_password',
+                                'confirmButton'
+                            )"
+                            id="confirmButton"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button
+                    type="submit"
+                    class="register-button"
+                >
+                    Create Account
+                </button>
+
+
+            </form>
+
+
+            <!-- ================= LOGIN LINK ================= -->
+
+            <div class="login-text">
+
+                Already have an account?
+
+                <a href="{{ url_for('login') }}">
+                    Login here
+                </a>
+
+            </div>
+
+
+            <!-- ================= HOME LINK ================= -->
+
+            <div class="home-link">
+
+                <a href="{{ url_for('home') }}">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+
+        function togglePassword(
+            inputId,
+            buttonId
+        ) {
+
+            var password =
+                document.getElementById(inputId);
+
+            var button =
+                document.getElementById(buttonId);
+
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                button.innerHTML = "🙈";
+
+            }
+            else {
+
+                password.type = "password";
+
+                button.innerHTML = "👁";
+
+            }
+
+        }
+
+
+        function validateForm() {
+
+            var username =
+                document.getElementById("username").value.trim();
+
+            var password =
+                document.getElementById("password").value;
+
+            var confirmPassword =
+                document.getElementById("confirm_password").value;
+
+
+            if (username.length < 3) {
+
+                alert(
+                    "Username must contain at least 3 characters."
+                );
+
+                return false;
+
+            }
+
+
+            if (password.length < 6) {
+
+                alert(
+                    "Password must contain at least 6 characters."
+                );
+
+                return false;
+
+            }
+
+
+            if (password !== confirmPassword) {
+
+                alert(
+                    "Password and Confirm Password do not match."
+                );
+
+                return false;
+
+            }
+
+
+            return true;
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shriram General Store | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f3fa;
+            color: #333;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 240px;
+            height: 100vh;
+            background: #6a1b9a;
+            color: white;
+            padding: 25px 15px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h2 {
+            font-size: 21px;
+        }
+
+        .logo p {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .menu a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            padding: 13px 15px;
+            margin: 5px 0;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover {
+            background: #8e24aa;
+        }
+
+        .menu a.active {
+            background: #8e24aa;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            margin-left: 240px;
+            padding: 25px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 18px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .topbar h1 {
+            color: #6a1b9a;
+            font-size: 26px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info strong {
+            color: #6a1b9a;
+        }
+
+        .user-info a {
+            display: inline-block;
+            margin-top: 5px;
+            color: #d32f2f;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .card .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #6a1b9a;
+        }
+
+        .card p {
+            margin-top: 8px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* QUICK ACTIONS */
+        .section {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            color: #6a1b9a;
+            margin-bottom: 20px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .actions a {
+            text-decoration: none;
+            background: #6a1b9a;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .actions a:hover {
+            background: #8e24aa;
+        }
+
+        /* ERROR */
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .user-info {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <h2>Shriram General Store</h2>
+            <p>Management System</p>
+        </div>
+
+        <div class="menu">
+
+            <a href="{{ url_for('dashboard') }}" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('products') }}">
+                📦 Products
+            </a>
+
+            <a href="{{ url_for('customers') }}">
+                👥 Customers
+            </a>
+
+            <a href="{{ url_for('suppliers') }}">
+                🚚 Suppliers
+            </a>
+
+            <a href="{{ url_for('staff') }}">
+                👨‍💼 Staff
+            </a>
+
+            <a href="{{ url_for('inventory') }}">
+                📊 Inventory
+            </a>
+
+            <a href="{{ url_for('billing') }}">
+                🧾 Billing
+            </a>
+
+            <a href="{{ url_for('sales') }}">
+                💰 Sales
+            </a>
+
+            <a href="{{ url_for('reports') }}">
+                📈 Reports
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                🚪 Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to Shriram General Store</p>
+            </div>
+
+            <div class="user-info">
+
+                <div>
+                    Logged in as:
+                    <strong>{{ session.get('username', 'User') }}</strong>
+                </div>
+
+                <a href="{{ url_for('logout') }}">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="error" {% if category == 'success' %}style="background:#e8f5e9;color:#2e7d32;"{% endif %}>
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- ERROR MESSAGE -->
+
+        {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        <!-- DASHBOARD CARDS -->
+
+        <div class="cards">
+
+            <!-- PRODUCTS -->
+
+            <div class="card">
+
+                <h3>Products</h3>
+
+                <div class="number">
+                    {{ product_count|default(0) }}
+                </div>
+
+                <p>Total products</p>
+
+            </div>
+
+
+            <!-- CUSTOMERS -->
+
+            <div class="card">
+
+                <h3>Customers</h3>
+
+                <div class="number">
+                    {{ customer_count|default(0) }}
+                </div>
+
+                <p>Total customers</p>
+
+            </div>
+
+
+            <!-- SUPPLIERS -->
+
+            <div class="card">
+
+                <h3>Suppliers</h3>
+
+                <div class="number">
+                    {{ supplier_count|default(0) }}
+                </div>
+
+                <p>Total suppliers</p>
+
+            </div>
+
+
+            <!-- STAFF -->
+
+            <div class="card">
+
+                <h3>Staff</h3>
+
+                <div class="number">
+                    {{ staff_count|default(0) }}
+                </div>
+
+                <p>Total staff members</p>
+
+            </div>
+
+
+            <!-- BILLS -->
+
+            <div class="card">
+
+                <h3>Bills</h3>
+
+                <div class="number">
+                    {{ bill_count|default(0) }}
+                </div>
+
+                <p>Total bills</p>
+
+            </div>
+
+
+            <!-- SALES -->
+
+            <div class="card">
+
+                <h3>Sales</h3>
+
+                <div class="number">
+                    {{ sales_count|default(0) }}
+                </div>
+
+                <p>Total sales records</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="section">
+
+            <h2>Quick Actions</h2>
+
+            <div class="actions">
+
+                <a href="{{ url_for('products') }}">
+                    Add Product
+                </a>
+
+                <a href="{{ url_for('customers') }}">
+                    Add Customer
+                </a>
+
+                <a href="{{ url_for('suppliers') }}">
+                    Add Supplier
+                </a>
+
+                <a href="{{ url_for('billing') }}">
+                    Create Bill
+                </a>
+
+                <a href="{{ url_for('inventory') }}">
+                    Manage Inventory
+                </a>
+
+                <a href="{{ url_for('reports') }}">
+                    View Reports
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

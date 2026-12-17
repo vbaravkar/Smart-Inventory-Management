@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Shriram Store | Login</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f7f5ff,
+                    #eee8ff
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+
+        /* ================= MAIN CONTAINER ================= */
+
+        .login-container {
+
+            width: 950px;
+            max-width: 100%;
+
+            min-height: 570px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            display: flex;
+
+            box-shadow:
+                0 15px 45px rgba(77, 49, 140, 0.18);
+        }
+
+
+        /* ================= LEFT SIDE ================= */
+
+        .left-section {
+
+            width: 50%;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #4d318c,
+                    #6c4ab6
+                );
+
+            color: white;
+
+            padding: 55px 45px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+        }
+
+
+        .store-icon {
+
+            width: 120px;
+            height: 120px;
+
+            background: rgba(255,255,255,0.15);
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 65px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .left-section h1 {
+
+            font-size: 32px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .left-section p {
+
+            font-size: 15px;
+
+            line-height: 1.7;
+
+            opacity: 0.9;
+
+            max-width: 350px;
+        }
+
+
+        .features {
+
+            margin-top: 30px;
+
+            text-align: left;
+
+            width: 100%;
+
+            max-width: 300px;
+        }
+
+
+        .feature {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 14px;
+
+            font-size: 14px;
+        }
+
+
+        .check {
+
+            width: 25px;
+            height: 25px;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,0.18);
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+        }
+
+
+        /* ================= RIGHT SIDE ================= */
+
+        .right-section {
+
+            width: 50%;
+
+            padding: 50px 55px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+
+        .right-section h2 {
+
+            color: #39256c;
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .subtitle {
+
+            color: #777;
+
+            font-size: 14px;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* ================= ERROR ================= */
+
+        .error-message {
+
+            background: #ffe8e8;
+
+            color: #c62828;
+
+            border: 1px solid #ffcaca;
+
+            padding: 12px 15px;
+
+            border-radius: 7px;
+
+            margin-bottom: 20px;
+
+            font-size: 14px;
+        }
+
+
+        /* ================= SUCCESS ================= */
+
+        .success-message {
+
+            background: #e8f5e9;
+
+            color: #2e7d32;
+
+            border: 1px solid #c8e6c9;
+
+            padding: 12px 15px;
+
+            border-radius: 7px;
+
+            margin-bottom: 20px;
+
+            font-size: 14px;
+        }
+
+
+        /* ================= FORM ================= */
+
+        .form-group {
+
+            margin-bottom: 20px;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            color: #444;
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .input-box {
+
+            position: relative;
+        }
+
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 14px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            font-size: 17px;
+
+            color: #777;
+        }
+
+
+        .input-box input {
+
+            width: 100%;
+
+            height: 48px;
+
+            border: 1px solid #d5d5d5;
+
+            border-radius: 7px;
+
+            padding: 0 45px;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+
+        .input-box input:focus {
+
+            border-color: #6c4ab6;
+
+            box-shadow:
+                0 0 0 3px rgba(108,74,182,0.10);
+        }
+
+
+        /* ================= PASSWORD ================= */
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 14px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            color: #777;
+        }
+
+
+        /* ================= LOGIN BUTTON ================= */
+
+        .login-button {
+
+            width: 100%;
+
+            height: 48px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: #5b3aa4;
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            margin-top: 5px;
+        }
+
+
+        .login-button:hover {
+
+            background: #452b82;
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 5px 15px rgba(77,49,140,0.2);
+        }
+
+
+        /* ================= REGISTER ================= */
+
+        .register-text {
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        .register-text a {
+
+            color: #5b3aa4;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        .register-text a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* ================= HOME ================= */
+
+        .home-link {
+
+            text-align: center;
+
+            margin-top: 20px;
+        }
+
+
+        .home-link a {
+
+            color: #666;
+
+            text-decoration: none;
+
+            font-size: 13px;
+        }
+
+
+        .home-link a:hover {
+
+            color: #5b3aa4;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 800px) {
+
+            .login-container {
+
+                width: 500px;
+            }
+
+            .left-section {
+
+                display: none;
+            }
+
+            .right-section {
+
+                width: 100%;
+
+                padding: 45px;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            body {
+
+                padding: 10px;
+            }
+
+
+            .login-container {
+
+                min-height: auto;
+
+                border-radius: 15px;
+            }
+
+
+            .right-section {
+
+                padding: 35px 25px;
+            }
+
+
+            .right-section h2 {
+
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= LOGIN CONTAINER ================= -->
+
+    <div class="login-container">
+
+
+        <!-- ================= LEFT SECTION ================= -->
+
+        <div class="left-section">
+
+
+            <div class="store-icon">
+                🛒
+            </div>
+
+
+            <h1>
+                Shriram General Store
+            </h1>
+
+
+            <p>
+                Welcome back! Login to manage your
+                store products, customers, inventory,
+                billing and sales.
+            </p>
+
+
+            <div class="features">
+
+
+                <div class="feature">
+
+                    <div class="check">
+                        ✓
+                    </div>
+
+                    <span>
+                        Product Management
+                    </span>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="check">
+                        ✓
+                    </div>
+
+                    <span>
+                        Customer Management
+                    </span>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="check">
+                        ✓
+                    </div>
+
+                    <span>
+                        Inventory Management
+                    </span>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="check">
+                        ✓
+                    </div>
+
+                    <span>
+                        Billing & Sales
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= RIGHT SECTION ================= -->
+
+        <div class="right-section">
+
+
+            <h2>
+                Welcome Back!
+            </h2>
+
+
+            <p class="subtitle">
+                Login to your store management account
+            </p>
+
+
+            <!-- ================= ERROR MESSAGE ================= -->
+
+            {% if error %}
+
+            <div class="error-message">
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- ================= SUCCESS MESSAGE ================= -->
+
+            {% if success %}
+
+            <div class="success-message">
+
+                {{ success }}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- ================= LOGIN FORM ================= -->
+
+            <form
+                action="{{ url_for('login') }}"
+                method="POST"
+            >
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            👤
+                        </span>
+
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            required
+                            autocomplete="username"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            🔒
+                        </span>
+
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                            autocomplete="current-password"
+                        >
+
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()"
+                            id="passwordButton"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    Login
+                </button>
+
+
+            </form>
+
+
+            <!-- ================= REGISTER ================= -->
+
+            <div class="register-text">
+
+                Don't have an account?
+
+                <a href="{{ url_for('register') }}">
+                    Create an account
+                </a>
+
+            </div>
+
+
+            <!-- ================= HOME ================= -->
+
+            <div class="home-link">
+
+                <a href="{{ url_for('home') }}">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        function togglePassword() {
+
+            var password =
+                document.getElementById("password");
+
+            var button =
+                document.getElementById("passwordButton");
+
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                button.innerHTML = "🙈";
+
+            }
+            else {
+
+                password.type = "password";
+
+                button.innerHTML = "👁";
+
+            }
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Shriram Store | Reports</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f6f4fb;
+            color: #333;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+
+            background: linear-gradient(
+                180deg,
+                #4d318c,
+                #352267
+            );
+
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            padding: 25px 15px;
+
+            color: white;
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 5px 10px 25px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.15);
+
+            margin-bottom: 20px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(255,255,255,0.15);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 22px;
+        }
+
+        .brand-text h2 {
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+
+        .brand-text p {
+            font-size: 10px;
+            opacity: 0.75;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            opacity: 0.55;
+
+            padding: 0 12px;
+
+            margin-bottom: 10px;
+        }
+
+        .menu {
+            list-style: none;
+        }
+
+        .menu li {
+            margin-bottom: 5px;
+        }
+
+        .menu a {
+            text-decoration: none;
+
+            color: rgba(255,255,255,0.85);
+
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            background:
+                rgba(255,255,255,0.12);
+
+            color: white;
+        }
+
+        .menu a.active {
+            background: white;
+            color: #4d318c;
+            font-weight: bold;
+        }
+
+        .menu-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        /* ================= LOGOUT ================= */
+
+        .logout {
+            position: absolute;
+
+            bottom: 20px;
+
+            left: 15px;
+            right: 15px;
+        }
+
+        .logout a {
+            text-decoration: none;
+
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 11px;
+
+            border-radius: 8px;
+
+            background:
+                rgba(255,255,255,0.10);
+
+            font-size: 14px;
+        }
+
+        .logout a:hover {
+            background:
+                rgba(255,255,255,0.20);
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 250px;
+
+            min-height: 100vh;
+
+            padding: 25px 30px;
+        }
+
+        /* ================= TOPBAR ================= */
+
+        .topbar {
+            background: white;
+
+            min-height: 65px;
+
+            border-radius: 12px;
+
+            padding: 12px 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            box-shadow:
+                0 3px 15px rgba(0,0,0,0.05);
+
+            margin-bottom: 25px;
+        }
+
+        .page-title h1 {
+            font-size: 23px;
+
+            color: #39256c;
+
+            margin-bottom: 4px;
+        }
+
+        .page-title p {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-icon {
+            width: 40px;
+            height: 40px;
+
+            border-radius: 50%;
+
+            background: #eee8ff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 19px;
+        }
+
+        .user-info h4 {
+            color: #444;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .user-info p {
+            color: #999;
+            font-size: 11px;
+        }
+
+        /* ================= PAGE HEADER ================= */
+
+        .page-header {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 20px;
+        }
+
+        .page-header h2 {
+            color: #39256c;
+            font-size: 22px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .print-button {
+            background: #5b3aa4;
+
+            color: white;
+
+            border: none;
+
+            padding: 11px 18px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+        .print-button:hover {
+            background: #452b82;
+        }
+
+        .reset-button {
+            background: white;
+
+            color: #4d318c;
+
+            border: 1px solid #d5ccef;
+
+            padding: 11px 18px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+        .reset-button:hover {
+            background: #f5f1ff;
+        }
+
+        /* ================= SUMMARY CARDS ================= */
+
+        .summary-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            box-shadow:
+                0 3px 15px rgba(0,0,0,0.05);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .summary-icon {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 10px;
+
+            background: #eee8ff;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+        }
+
+        .summary-info p {
+            color: #999;
+
+            font-size: 11px;
+
+            margin-bottom: 5px;
+        }
+
+        .summary-info h3 {
+            color: #39256c;
+
+            font-size: 21px;
+        }
+
+        /* ================= FILTER ================= */
+
+        .filter-box {
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 3px 15px rgba(0,0,0,0.05);
+
+            margin-bottom: 25px;
+        }
+
+        .filter-title {
+            color: #39256c;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+        .filter-row {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr 2fr;
+
+            gap: 15px;
+
+            align-items: end;
+        }
+
+        .filter-group label {
+            display: block;
+
+            font-size: 12px;
+
+            color: #555;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            width: 100%;
+
+            height: 42px;
+
+            border: 1px solid #d8d8d8;
+
+            border-radius: 7px;
+
+            padding: 0 12px;
+
+            outline: none;
+
+            font-size: 13px;
+
+            background: white;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            border-color: #6c4ab6;
+
+            box-shadow:
+                0 0 0 3px rgba(108,74,182,0.10);
+        }
+
+        /* ================= REPORT SECTION ================= */
+
+        .report-section {
+            background: white;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 3px 15px rgba(0,0,0,0.05);
+
+            margin-bottom: 25px;
+
+            overflow: hidden;
+        }
+
+        .report-header {
+            padding: 18px 20px;
+
+            border-bottom:
+                1px solid #eee;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+        .report-header h2 {
+            color: #39256c;
+
+            font-size: 18px;
+        }
+
+        .report-header span {
+            color: #999;
+
+            font-size: 11px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 750px;
+        }
+
+        th {
+            background: #f5f1ff;
+
+            color: #4d318c;
+
+            padding: 14px;
+
+            text-align: left;
+
+            font-size: 12px;
+        }
+
+        td {
+            padding: 13px 14px;
+
+            border-bottom:
+                1px solid #f0f0f0;
+
+            color: #555;
+
+            font-size: 12px;
+        }
+
+        tr:hover td {
+            background: #faf9ff;
+        }
+
+        .amount {
+            color: #2e7d32;
+
+            font-weight: bold;
+        }
+
+        .quantity {
+            color: #4d318c;
+
+            font-weight: bold;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty {
+            text-align: center;
+
+            padding: 45px 20px;
+
+            color: #999;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+
+            margin-bottom: 12px;
+        }
+
+        .empty h3 {
+            color: #777;
+
+            margin-bottom: 7px;
+        }
+
+        .empty p {
+            font-size: 12px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            text-align: center;
+
+            padding: 25px 0 5px;
+
+            color: #999;
+
+            font-size: 11px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        .mobile-menu {
+            display: none;
+
+            border: none;
+
+            background: #5b3aa4;
+
+            color: white;
+
+            width: 40px;
+            height: 40px;
+
+            border-radius: 8px;
+
+            font-size: 20px;
+
+            cursor: pointer;
+        }
+
+        @media (max-width: 1100px) {
+
+            .summary-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .filter-row {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+        }
+
+        @media (max-width: 750px) {
+
+            .sidebar {
+                left: -250px;
+
+                transition: 0.3s;
+
+                z-index: 2000;
+            }
+
+            .sidebar.show {
+                left: 0;
+            }
+
+            .main {
+                margin-left: 0;
+
+                padding: 15px;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .topbar {
+                gap: 12px;
+            }
+
+            .page-title {
+                flex: 1;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .page-header {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 12px;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-row {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                width: 100%;
+            }
+
+            .print-button,
+            .reset-button {
+                flex: 1;
+            }
+
+        }
+
+        /* ================= PRINT ================= */
+
+        @media print {
+
+            .sidebar,
+            .topbar,
+            .filter-box,
+            .button-group,
+            .footer,
+            .mobile-menu {
+                display: none !important;
+            }
+
+            .main {
+                margin-left: 0;
+
+                padding: 0;
+            }
+
+            body {
+                background: white;
+            }
+
+            .summary-card,
+            .report-section {
+                box-shadow: none;
+
+                border: 1px solid #ddd;
+            }
+
+            .page-header {
+                margin-bottom: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar" id="sidebar">
+
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🛒
+        </div>
+
+        <div class="brand-text">
+
+            <h2>
+                Shriram Store
+            </h2>
+
+            <p>
+                Management System
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu-title">
+        Main Menu
+    </div>
+
+
+    <ul class="menu">
+
+
+        <li>
+
+            <a href="{{ url_for('dashboard') }}">
+
+                <span class="menu-icon">
+                    🏠
+                </span>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+
+        <li>
+
+            <a href="{{ url_for('products') }}">
+
+                <span class="menu-icon">
+                    📦
+                </span>
+
+                Products
+
+            </a>
+
+        </li>
+
+
+        <li>
+
+            <a href="{{ url_for('customers') }}">
+
+                <span class="menu-icon">
+                    👥
+                </span>
+
+                Customers
+
+            </a>
+
+        </li>
+
+
+        <li>
+
+            <a href="{{ url_for('suppliers') }}">
+
+                <span class="menu-icon">
+                    🚚
+                </span>
+
+                Suppliers
+
+            </a>
+
+        </li>
+
+
+        <li>
+
+            <a href="{{ url_for('staff') }}">
+
+                <span class="menu-icon">
+                    👨‍💼
+                </span>
+
+                Staff
+
+            </a>
+
+        </li>
+
+
+        <li>
+
+            <a href="{{ url_for('inventory') }}">
+
+                <span class="menu-icon">
+                    📊
+                </span>
+
+                Inventory
+
+            </a>
+
+        </li>
+
+
+        <br>
+
+
+        <div class="menu-title">
+            Sales
+        </div>
+
+
+        <li>
+
+            <a href="{{ url_for('billing') }}">
+
+                <span class="menu-icon">
+                    🧾
+                </span>
+
+                Billing
+
+            </a>
+
+        </li>
+
+
+        <li>
+
+            <a href="{{ url_for('sales') }}">
+
+                <span class="menu-icon">
+                    💰
+                </span>
+
+                Sales
+
+            </a>
+
+        </li>
+
+
+        <li>
+
+            <a
+                href="{{ url_for('reports') }}"
+                class="active"
+            >
+
+                <span class="menu-icon">
+                    📈
+                </span>
+
+                Reports
+
+            </a>
+
+        </li>
+
+
+    </ul>
+
+
+    <div class="logout">
+
+        <a href="{{ url_for('logout') }}">
+
+            🚪 Logout
+
+        </a>
+
+    </div>
+
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+
+    <!-- ================= TOPBAR ================= -->
+
+    <div class="topbar">
+
+
+        <button
+            class="mobile-menu"
+            onclick="toggleSidebar()"
+        >
+            ☰
+        </button>
+
+
+        <div class="page-title">
+
+            <h1>
+                Reports
+            </h1>
+
+            <p>
+                View and analyze your store reports
+            </p>
+
+        </div>
+
+
+        <div class="user-area">
+
+
+            <div class="user-icon">
+                👤
+            </div>
+
+
+            <div class="user-info">
+
+                <h4>
+                    {{ session.get('username', 'User') }}
+                </h4>
+
+                <p>
+                    Store User
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================= PAGE HEADER ================= -->
+
+    <div class="page-header">
+
+
+        <h2>
+            Store Reports
+        </h2>
+
+
+        <div class="button-group">
+
+
+            <button
+                class="reset-button"
+                onclick="resetFilters()"
+            >
+                Reset
+            </button>
+
+
+            <button
+                class="print-button"
+                onclick="window.print()"
+            >
+                🖨 Print Report
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================= SUMMARY CARDS ================= -->
+
+    <div class="summary-grid">
+
+
+        <!-- TOTAL SALES -->
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                💰
+            </div>
+
+            <div class="summary-info">
+
+                <p>
+                    Total Sales
+                </p>
+
+                <h3>
+                    ₹{{ total_sales|default(0) }}
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL BILLS -->
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                🧾
+            </div>
+
+            <div class="summary-info">
+
+                <p>
+                    Total Bills
+                </p>
+
+                <h3>
+                    {{ total_bills|default(0) }}
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- CUSTOMERS -->
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                👥
+            </div>
+
+            <div class="summary-info">
+
+                <p>
+                    Total Customers
+                </p>
+
+                <h3>
+                    {{ total_customers|default(0) }}
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCTS -->
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                📦
+            </div>
+
+            <div class="summary-info">
+
+                <p>
+                    Total Products
+                </p>
+
+                <h3>
+                    {{ total_products|default(0) }}
+                </h3>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================= FILTER ================= -->
+
+    <div class="filter-box">
+
+
+        <div class="filter-title">
+            Report Filter
+        </div>
+
+
+        <div class="filter-row">
+
+
+            <div class="filter-group">
+
+                <label for="fromDate">
+                    From Date
+                </label>
+
+                <input
+                    type="date"
+                    id="fromDate"
+                >
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <label for="toDate">
+                    To Date
+                </label>
+
+                <input
+                    type="date"
+                    id="toDate"
+                >
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <label for="reportSearch">
+                    Search Report
+                </label>
+
+                <input
+                    type="text"
+                    id="reportSearch"
+                    placeholder="Search customer, product or sale..."
+                    onkeyup="filterReports()"
+                >
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================= SALES REPORT ================= -->
+
+    <div class="report-section">
+
+
+        <div class="report-header">
+
+
+            <h2>
+                Sales Report
+            </h2>
+
+
+            <span>
+                Customer and product sales
+            </span>
+
+
+        </div>
+
+
+        <div class="table-container">
+
+
+            {% if sales_report %}
+
+
+            <table id="salesReportTable">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Sale ID
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Customer
+                        </th>
+
+                        <th>
+                            Product
+                        </th>
+
+                        <th>
+                            Quantity
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for sale in sales_report %}
+
+
+                    <tr>
+
+
+                        <td>
+                            {{ sale[0] }}
+                        </td>
+
+
+                        <td>
+                            {{ sale[1] }}
+                        </td>
+
+
+                        <td>
+                            {{ sale[2] if sale[2] else '-' }}
+                        </td>
+
+
+                        <td>
+                            {{ sale[3] if sale[3] else '-' }}
+                        </td>
+
+
+                        <td class="quantity">
+                            {{ sale[4] }}
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+            {% else %}
+
+
+            <div class="empty">
+
+
+                <div class="empty-icon">
+                    📊
+                </div>
+
+
+                <h3>
+                    No Sales Data
+                </h3>
+
+
+                <p>
+                    Sales information will appear here after sales are recorded.
+                </p>
+
+
+            </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================= PRODUCT REPORT ================= -->
+
+    <div class="report-section">
+
+
+        <div class="report-header">
+
+
+            <h2>
+                Product Sales Report
+            </h2>
+
+
+            <span>
+                Product-wise quantity summary
+            </span>
+
+
+        </div>
+
+
+        <div class="table-container">
+
+
+            {% if product_report %}
+
+
+            <table id="productReportTable">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Product ID
+                        </th>
+
+                        <th>
+                            Product Name
+                        </th>
+
+                        <th>
+                            Total Quantity Sold
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for product in product_report %}
+
+
+                    <tr>
+
+
+                        <td>
+                            {{ product[0] }}
+                        </td>
+
+
+                        <td>
+                            {{ product[1] }}
+                        </td>
+
+
+                        <td class="quantity">
+                            {{ product[2] }}
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+            {% else %}
+
+
+            <div class="empty">
+
+
+                <div class="empty-icon">
+                    📦
+                </div>
+
+
+                <h3>
+                    No Product Report
+                </h3>
+
+
+                <p>
+                    Product-wise sales information will appear here.
+                </p>
+
+
+            </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <div class="footer">
+
+        © 2026 Shriram General Store Management System
+
+    </div>
+
+
+</main>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+    function toggleSidebar() {
+
+        var sidebar =
+            document.getElementById("sidebar");
+
+        sidebar.classList.toggle("show");
+
+    }
+
+
+    function filterReports() {
+
+        var input =
+            document
+            .getElementById("reportSearch")
+            .value
+            .toLowerCase();
+
+
+        var tables = [
+            document.getElementById("salesReportTable"),
+            document.getElementById("productReportTable")
+        ];
+
+
+        for (var t = 0; t < tables.length; t++) {
+
+
+            var table = tables[t];
+
+
+            if (!table) {
+                continue;
+            }
+
+
+            var tbody =
+                table.getElementsByTagName("tbody")[0];
+
+
+            var rows =
+                tbody.getElementsByTagName("tr");
+
+
+            for (var i = 0; i < rows.length; i++) {
+
+
+                var text =
+                    rows[i].textContent.toLowerCase();
+
+
+                if (text.indexOf(input) > -1) {
+
+                    rows[i].style.display = "";
+
+                }
+                else {
+
+                    rows[i].style.display = "none";
+
+                }
+
+            }
+
+        }
+
+    }
+
+
+    function resetFilters() {
+
+        document.getElementById("fromDate").value = "";
+
+        document.getElementById("toDate").value = "";
+
+        document.getElementById("reportSearch").value = "";
+
+        filterReports();
+
+    }
+
+
+</script>
+
+
+</body>
+
+</html>

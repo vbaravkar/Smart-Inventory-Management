@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shriram Store | {{ title }}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f6f4fb; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .card { width: 480px; max-width: 100%; background: white; border-radius: 14px; padding: 30px; box-shadow: 0 15px 45px rgba(77,49,140,0.15); }
+        h2 { color: #39256c; margin-bottom: 22px; font-size: 21px; }
+        .form-group { margin-bottom: 17px; }
+        label { display: block; color: #444; font-size: 13px; font-weight: bold; margin-bottom: 7px; }
+        input, select { width: 100%; height: 44px; border: 1px solid #d8d8d8; border-radius: 7px; padding: 0 12px; font-size: 13px; outline: none; background: white; }
+        input:focus, select:focus { border-color: #6c4ab6; box-shadow: 0 0 0 3px rgba(108,74,182,0.10); }
+        .buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 25px; }
+        .cancel { border: 1px solid #ccc; background: white; color: #555; padding: 11px 20px; border-radius: 7px; text-decoration: none; font-size: 13px; }
+        .save { border: none; background: #5b3aa4; color: white; padding: 11px 22px; border-radius: 7px; cursor: pointer; font-weight: bold; }
+        .save:hover { background: #452b82; }
+        .alert { padding: 12px 15px; border-radius: 7px; margin-bottom: 18px; font-size: 13px; }
+        .alert-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+        .alert-error { background: #ffe8e8; color: #c62828; border: 1px solid #ffcaca; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>{{ title }}</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ 'alert-success' if category == 'success' else 'alert-error' }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="">
+            {% for f in fields %}
+            <div class="form-group">
+                <label for="{{ f.name }}">{{ f.label }}</label>
+
+                {% if f.type == 'select' %}
+                <select id="{{ f.name }}" name="{{ f.name }}" required>
+                    {% for val, text in f.options %}
+                    <option value="{{ val }}" {% if val|string == f.value|string %}selected{% endif %}>{{ text }}</option>
+                    {% endfor %}
+                </select>
+                {% else %}
+                <input type="{{ f.type }}" id="{{ f.name }}" name="{{ f.name }}"
+                       value="{{ f.value if f.value is not none else '' }}" {{ f.attrs|safe }}>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <div class="buttons">
+                <a class="cancel" href="{{ cancel_url }}">Cancel</a>
+                <button type="submit" class="save">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

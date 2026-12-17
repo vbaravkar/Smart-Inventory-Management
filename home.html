@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Shriram General Store | Home</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+            background: #f7f5ff;
+            color: #333;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            width: 100%;
+            height: 75px;
+
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+
+            background: #5b3aa4;
+
+            border-radius: 10px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+
+            font-size: 24px;
+        }
+
+
+        .logo-text h2 {
+            color: #4d318c;
+            font-size: 20px;
+        }
+
+
+        .logo-text p {
+            color: #777;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-size: 15px;
+            font-weight: 500;
+
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover {
+            color: #5b3aa4;
+        }
+
+
+        .login-btn {
+            padding: 10px 22px;
+
+            background: white;
+
+            border: 2px solid #5b3aa4;
+
+            color: #5b3aa4 !important;
+
+            border-radius: 7px;
+        }
+
+
+        .login-btn:hover {
+            background: #5b3aa4;
+            color: white !important;
+        }
+
+
+        .register-btn {
+            padding: 11px 22px;
+
+            background: #5b3aa4;
+
+            color: white !important;
+
+            border-radius: 7px;
+        }
+
+
+        .register-btn:hover {
+            background: #452b82;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 570px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 70px 8%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f7f5ff,
+                    #eee8ff
+                );
+        }
+
+
+        .hero-content {
+            width: 55%;
+        }
+
+
+        .small-title {
+            color: #6c4ab6;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .hero-content h1 {
+            font-size: 52px;
+
+            line-height: 1.15;
+
+            color: #39256c;
+
+            margin-bottom: 20px;
+        }
+
+
+        .hero-content h1 span {
+            color: #6c4ab6;
+        }
+
+
+        .hero-content p {
+            font-size: 17px;
+
+            line-height: 1.7;
+
+            color: #666;
+
+            max-width: 600px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+
+        .primary-btn {
+            text-decoration: none;
+
+            background: #5b3aa4;
+
+            color: white;
+
+            padding: 14px 28px;
+
+            border-radius: 7px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+
+        .primary-btn:hover {
+            background: #452b82;
+
+            transform: translateY(-2px);
+        }
+
+
+        .secondary-btn {
+            text-decoration: none;
+
+            background: white;
+
+            color: #5b3aa4;
+
+            border: 2px solid #5b3aa4;
+
+            padding: 12px 28px;
+
+            border-radius: 7px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+
+        .secondary-btn:hover {
+            background: #5b3aa4;
+
+            color: white;
+        }
+
+
+        /* ================= HERO IMAGE ================= */
+
+        .hero-image {
+            width: 40%;
+
+            display: flex;
+
+            justify-content: center;
+        }
+
+
+        .store-card {
+            width: 350px;
+            height: 350px;
+
+            background: white;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 15px 40px rgba(77,49,140,0.15);
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+        }
+
+
+        .store-icon {
+            width: 130px;
+            height: 130px;
+
+            background: #eee8ff;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 75px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .store-card h2 {
+            color: #4d318c;
+
+            margin-bottom: 8px;
+        }
+
+
+        .store-card p {
+            color: #777;
+        }
+
+
+        /* ================= FEATURES ================= */
+
+        .features {
+            padding: 70px 8%;
+
+            background: white;
+        }
+
+
+        .section-heading {
+            text-align: center;
+
+            margin-bottom: 45px;
+        }
+
+
+        .section-heading h2 {
+            color: #39256c;
+
+            font-size: 32px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .section-heading p {
+            color: #777;
+        }
+
+
+        .feature-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 22px;
+        }
+
+
+        .feature-card {
+            background: #faf9ff;
+
+            padding: 30px 22px;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            border: 1px solid #eee8ff;
+
+            transition: 0.3s;
+        }
+
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 10px 25px rgba(77,49,140,0.12);
+        }
+
+
+        .feature-icon {
+            width: 65px;
+            height: 65px;
+
+            background: #eee8ff;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 30px;
+
+            margin: 0 auto 18px;
+        }
+
+
+        .feature-card h3 {
+            color: #4d318c;
+
+            margin-bottom: 10px;
+        }
+
+
+        .feature-card p {
+            color: #777;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ================= ABOUT ================= */
+
+        .about {
+            padding: 70px 8%;
+
+            background: #f7f5ff;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 60px;
+        }
+
+
+        .about-image {
+            width: 45%;
+        }
+
+
+        .about-box {
+            height: 300px;
+
+            background: #5b3aa4;
+
+            border-radius: 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 100px;
+
+            box-shadow:
+                0 15px 35px rgba(77,49,140,0.2);
+        }
+
+
+        .about-content {
+            width: 55%;
+        }
+
+
+        .about-content h2 {
+            color: #39256c;
+
+            font-size: 32px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .about-content p {
+            color: #666;
+
+            line-height: 1.8;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* ================= CALL TO ACTION ================= */
+
+        .cta {
+            padding: 65px 8%;
+
+            background: #4d318c;
+
+            text-align: center;
+
+            color: white;
+        }
+
+
+        .cta h2 {
+            font-size: 32px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .cta p {
+            opacity: 0.9;
+
+            margin-bottom: 25px;
+        }
+
+
+        .cta a {
+            display: inline-block;
+
+            text-decoration: none;
+
+            background: white;
+
+            color: #4d318c;
+
+            padding: 13px 28px;
+
+            border-radius: 7px;
+
+            font-weight: bold;
+        }
+
+
+        .cta a:hover {
+            background: #eee8ff;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #2f2054;
+
+            color: white;
+
+            padding: 25px 8%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+
+        footer p {
+            font-size: 13px;
+
+            opacity: 0.8;
+        }
+
+
+        .footer-name {
+            font-weight: bold;
+
+            color: white;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1000px) {
+
+            .feature-container {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .hero {
+                flex-direction: column;
+
+                text-align: center;
+
+                gap: 50px;
+            }
+
+
+            .hero-content {
+                width: 100%;
+            }
+
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+
+            .hero-image {
+                width: 100%;
+            }
+
+
+            .about {
+                flex-direction: column;
+            }
+
+
+            .about-image,
+            .about-content {
+                width: 100%;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .nav-links {
+                gap: 10px;
+            }
+
+
+            .nav-links a:not(.login-btn):not(.register-btn) {
+                display: none;
+            }
+
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+
+
+            .store-card {
+                width: 290px;
+                height: 290px;
+            }
+
+
+            footer {
+                flex-direction: column;
+
+                gap: 10px;
+
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🛒
+            </div>
+
+
+            <div class="logo-text">
+
+                <h2>
+                    Shriram General Store
+                </h2>
+
+                <p>
+                    Store Management System
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="#home">
+                Home
+            </a>
+
+            <a href="#features">
+                Features
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+            <a
+                href="{{ url_for('login') }}"
+                class="login-btn"
+            >
+                Login
+            </a>
+
+            <a
+                href="{{ url_for('register') }}"
+                class="register-btn"
+            >
+                Register
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+
+        <div class="hero-content">
+
+            <div class="small-title">
+                WELCOME TO SHRIRAM GENERAL STORE
+            </div>
+
+
+            <h1>
+                Smart & Simple
+                <span>Store Management</span>
+            </h1>
+
+
+            <p>
+                Manage products, customers, suppliers, inventory,
+                billing and sales easily from one powerful
+                store management system.
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a
+                    href="{{ url_for('login') }}"
+                    class="primary-btn"
+                >
+                    Get Started
+                </a>
+
+
+                <a
+                    href="#features"
+                    class="secondary-btn"
+                >
+                    Explore Features
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <div class="store-card">
+
+                <div class="store-icon">
+                    🛒
+                </div>
+
+                <h2>
+                    Shriram Store
+                </h2>
+
+                <p>
+                    Everything in one place
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="features" id="features">
+
+
+        <div class="section-heading">
+
+            <h2>
+                Our Management Features
+            </h2>
+
+            <p>
+                Everything you need to manage your general store
+            </p>
+
+        </div>
+
+
+        <div class="feature-container">
+
+
+            <!-- Product -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📦
+                </div>
+
+                <h3>
+                    Product Management
+                </h3>
+
+                <p>
+                    Add, update, search and manage
+                    all store products easily.
+                </p>
+
+            </div>
+
+
+            <!-- Customer -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    👥
+                </div>
+
+                <h3>
+                    Customer Management
+                </h3>
+
+                <p>
+                    Maintain customer information
+                    and purchase details.
+                </p>
+
+            </div>
+
+
+            <!-- Inventory -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Inventory Management
+                </h3>
+
+                <p>
+                    Monitor product quantities and
+                    keep track of available stock.
+                </p>
+
+            </div>
+
+
+            <!-- Billing -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🧾
+                </div>
+
+                <h3>
+                    Billing & Sales
+                </h3>
+
+                <p>
+                    Create bills, calculate GST and
+                    manage store sales.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="about" id="about">
+
+
+        <div class="about-image">
+
+            <div class="about-box">
+                🏪
+            </div>
+
+        </div>
+
+
+        <div class="about-content">
+
+            <h2>
+                About Shriram General Store
+            </h2>
+
+
+            <p>
+                Shriram General Store Management System is
+                designed to make daily store operations
+                simple, organized and efficient.
+            </p>
+
+
+            <p>
+                The system helps store staff manage products,
+                customers, suppliers, inventory, billing and
+                sales from a single platform.
+            </p>
+
+
+            <p>
+                With PostgreSQL database integration, important
+                store information can be stored and managed
+                securely.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CTA ================= -->
+
+    <section class="cta">
+
+
+        <h2>
+            Ready to Manage Your Store?
+        </h2>
+
+
+        <p>
+            Login to your account and start managing
+            Shriram General Store.
+        </p>
+
+
+        <a href="{{ url_for('login') }}">
+            Login to Dashboard
+        </a>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026
+            <span class="footer-name">
+                Shriram General Store
+            </span>.
+            All Rights Reserved.
+        </p>
+
+
+        <p>
+            Store Management System
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
